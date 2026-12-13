@@ -1,0 +1,72 @@
+/* Desktop lesson and the public training pages use the same layout. */
+.labentry,.labhead,.labtabs,.labattach,.lablinks,.labtail,.labchoices,.labplate{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.labentry{background:#10394a;border-radius:15px;margin:18px 0;padding:16px 22px;color:#f4ffff;gap:12px}
+.labentry>b{margin-right:auto;font-size:18px}
+.labentry a{background:#164e5d;color:white;padding:8px 14px;border-radius:8px;font-size:15px}
+.labentry a:first-of-type,.labentry a:hover{background:#a4f0db;color:#073e40}
+.lab{margin:26px 0 44px;line-height:1.7;overflow-wrap:anywhere}
+.lab h1{font-size:clamp(25px,3.3vw,36px);margin:5px 0}
+.lab h2{font-size:clamp(20px,2.3vw,25px);margin:24px 0 10px}
+.lab h3{font-size:20px;margin:4px 0}
+.lab p{color:#405c69;margin:9px 0}
+.lab small,.labflow small{display:block;color:#096d65;font-size:13px;font-weight:650;letter-spacing:.05em}
+.labhead{justify-content:space-between}
+.labhead>a,.labtail a,.labquiz a{color:#00695f;font-weight:650}
+.labtabs{gap:0;margin:17px 0 20px;background:#e2ebed;border-radius:13px;padding:5px}
+.labtabs a{padding:11px 6px;flex:1;text-align:center;color:#355160;border-radius:9px;font-weight:650}
+.labtabs small{display:inline-block;margin-right:12px}
+.labtabs a[aria-current],.labtabs a:hover{background:#0c3847;color:white}
+.labtabs a[aria-current] small,.labtabs a:hover small{color:#84e7d4}
+.labattach{font-size:14px;color:#46606d}
+.labattach label,.labattach button{position:relative;font-weight:650;color:#066b63;border-bottom:1px dashed #067268;cursor:pointer}
+.labattach input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.labattach label:focus-within{outline:2px solid teal}
+.labgrid,.labsplit,.labgallery,.labflow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.labcard,.labmore,.labflow{padding:22px;border-radius:16px;background:#fff;border:1px solid #d6e3e6;min-width:0}
+.labgrid .labcard{display:flex;flex-direction:column}
+.labcard h2{margin:6px 0 8px}
+.lablinks{margin-top:auto;padding-top:12px;gap:7px}
+.lablinks a,.lablinks button,.labchoices button,.labzone button{padding:8px 12px;background:#e6f6f3;color:#065e56;border-radius:8px;font-weight:600;font-size:15px}
+.lablinks a:hover,.lablinks button:hover,.labchoices button:hover,.labchoices button[aria-pressed=true],.labzone button:hover,.labzone button[aria-pressed=true]{background:#006b63;color:white}
+.labchoices{margin:16px 0;gap:7px}
+.labchoices button,.labzone button{color:#27495a;background:#edf3f5}
+.labmore{padding:15px 21px;margin-top:20px}
+.labmore summary{color:#175965;font-weight:650}
+.labflow{grid-template-columns:repeat(5,1fr);background:#10394a;color:#cee6ea;font-size:14px;border:0}
+.labflow b{display:block;font-size:17px;color:white}
+.labflow small{color:#79d7c6}
+.labnote,.lab #labcount{font-size:14px;margin:15px 0!important}
+.labtail{margin:30px 0;padding:20px 0;border-top:1px solid #d1dfe3;gap:20px}
+.labgallery{align-items:center;background:linear-gradient(115deg,#f2fbfa,#fff);padding:24px;gap:27px}
+#actual{border-radius:10px;background:#0f2c38;display:grid;place-items:center;padding:14px;aspect-ratio:1.42}
+#actual img{max-width:100%;max-height:340px}
+.labmap{position:relative;line-height:0}
+.labmap img{width:100%;height:auto}
+.labmap button{position:absolute;width:4.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#0ebc9a12;border:1px solid #04786999;padding:0}
+.labmap button:hover,.labmap button[aria-pressed=true]{box-shadow:0 0 0 3px #00a585;background:#82ffd744}
+.labsplit{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.labzone{margin-top:16px}
+.labzone>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.labzone b{font:600 13px monospace;opacity:.8}
+.labdetail{position:sticky;top:96px;box-shadow:inset 0 4px #007568}
+.labdetail strong{color:#975112}
+.labrack{background:linear-gradient(145deg,#294049,#142630);padding:clamp(14px,3.2vw,37px);border-radius:16px;border:1px solid #203442;box-shadow:inset 0 -6px 0 #0d222b}
+.labplate{justify-content:space-between;font:600 14px/1.6 monospace;letter-spacing:.03em;color:#dbe9eb;margin-bottom:14px}
+.labplate span:last-child{color:#a7ecd2}
+.labdisplay{box-sizing:content-box;background:#bbd978;color:#23391b;border:8px solid #0c1d24;border-radius:9px;padding:12px 5%;white-space:pre;box-shadow:inset 0 3px 11px #112f1677;font:600 clamp(16px,2.3vw,27px)/1.6 Consolas,monospace;font-variant-numeric:tabular-nums}
+.labdisplay button{padding:0;display:block;white-space:pre;font:inherit;color:inherit;border-radius:2px}
+.labdisplay button:hover{box-shadow:inset 0 0 0 1px #23391b}
+.labdisplay button[aria-pressed=true]{background:#263f1c;color:#e1fb9b}
+.labmenu{display:grid;grid-template-columns:1.25fr 1fr;justify-items:start}
+.labnext{display:flex;justify-content:flex-end;gap:10%}
+.labkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 4px}
+.labkeys button{background:linear-gradient(#f6fafb,#c4d4d9);padding:8px 0;font:bold 19px/1.35 monospace;color:#173039;box-shadow:0 4px #8299a3,0 6px 2px #0a171d;border-radius:6px}
+.labkeys button:hover,.labkeys button[aria-pressed=true]{background:#9ce4d4}
+.labkeys button:active{transform:translateY(3px)}
+.labkeys small{color:#344d55;font-size:12px}
+.lab #feedback{background:#ecf5f6;border-radius:9px;padding:12px;font-size:15px}
+.lab #feedback:empty{display:none}
+.lab #labquery{background:white;border:1px solid #c2d5d5;border-radius:11px;padding:13px 16px;width:100%;font-size:16px;margin-top:10px}
+.labhint{border-left:3px solid #76c8b7;background:#f1f8f7;padding:10px 14px;font-size:15px;color:#365764;margin:6px 0 0}
+@media(max-width:880px){.labentry>b{width:100%}.labentry{gap:6px}.labentry a{flex:1;text-align:center;padding:9px 3px}.labtabs small{display:block;margin:0}.labsplit,.labgallery{grid-template-columns:1fr}.labdetail{position:static;grid-row:1}.labquiz{grid-row:auto}.labflow{grid-template-columns:repeat(3,1fr)}.labdisplay{font-size:clamp(15px,3.65vw,25px)}}
+@media(max-width:620px){.lab{margin:12px 0}.labhead{gap:0}.labhead>a{font-size:14px}.labtabs a{font-size:14px;padding:7px 1px}.labtabs{margin:12px 0}.labtabs small{font-size:11px}.labgrid{grid-template-columns:1fr;gap:10px}.labcard,.labmore,.labflow,.labentry{padding:15px}.labflow{grid-template-columns:1fr;gap:9px}.labflow>div{display:grid;grid-template-columns:22px 80px 1fr;align-items:center}.labflow b{font-size:15px}.labgallery{gap:13px}.lab h3{font-size:18px}.labchoices button,.lablinks a,.lablinks button,.labzone button{font-size:14px;padding:8px 9px}.labdisplay{font-size:clamp(12px,3.9vw,22px);border-width:5px}.labtail{gap:10px;font-size:14px}.labentry a{font-size:14px}.labdetail .lablinks{display:none}}

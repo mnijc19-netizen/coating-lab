@@ -43,9 +43,11 @@ function hrow(p,desc=false){
 const shortcuts=[
  ['fields','程序字段对照','查 86 个字段与单位','list'],['read/3/11','伞架圈层计算','输入十二点膜厚','lab'],['read/3/19','不良现象速查','从偏色、脱膜找线索','search'],['read/1/43','现场记录单','首件、盘位与异常','book']
 ];
+const labEntry='<div class="labentry"><b>零基础入门 · 看现场，认面板</b><a href="#start">实机视频</a><a href="#start/screen">点图识屏</a><a href="#start/sim">模拟按键</a><a href="#start/words">查术语</a></div>';
 function home(){
  const last=state.seen[0]&&byKey(state.seen[0]);
  return `<section class="hero"><div class="copy"><div class="eyeline"><i></i>OPTORUN　 /　SHINCRON</div><h1>光驰与新柯隆</h1><p>光学镀膜实训室　·　从设备读图到工艺分析</p>${searchInput()}<div class="tags">${chipHtml()}</div></div><div class="artbox">${chamber()}<small>真空室示意　·　点击标注查看原理</small></div></section>
+ ${labEntry}
  <div class="fast">${shortcuts.map(([h,t,d,ic])=>`<a href="#${h}"><i>${icon(ic)}</i><div><b>${t}</b><small>${d}</small></div>${icon('chevron')}</a>`).join('')}</div>
  ${last?`<a class="resume" href="${url(last)}"><span>继续阅读</span><b>${esc(last.title)}</b>${icon('arrow')}</a>`:''}
  ${subtitle('按顺序学','#courses','全部课程')}<div class="books">${order.map(bookCard).join('')}</div>
@@ -60,7 +62,8 @@ function showSearch(t){
  const panel=$('#results');
  if(!q){panel.innerHTML=subtitle('常看主题')+'<div class="box">'+['0/26','0/27','2/3','3/11','3/19','1/35'].map(x=>hrow(byKey(x),true)).join('')+'</div>';return}
  const fields=Object.values(groups).flatMap(g=>g.rows).filter(r=>norm(r.join('')).includes(q));
- panel.innerHTML=subtitle('找到 '+results.length+' 个页面')+(fields.length?`<a class="resume" href="#fields/all/${encodeURIComponent(t)}">查程序表里的 ${fields.length} 个匹配字段 ${icon('arrow')}</a>`:'')+(results.length?'<div class="box">'+results.map(r=>hrow(r.p,true)).join('')+'</div>':empty('没找到对应内容，试试更短的词，如“圈层”或“速率”。'));
+ const termsFound=startLab.hasTerm(t);
+ panel.innerHTML=(termsFound?`<a class="resume" href="#start/words/${encodeURIComponent(t)}">术语入门 · ${termsFound} 个相关解释 ${icon('arrow')}</a>`:'')+(/实拍|实机|操作|操控|入门|视频|按键|术语|基础|模拟/.test(q)?labEntry:'')+subtitle('找到 '+results.length+' 个页面')+(fields.length?`<a class="resume" href="#fields/all/${encodeURIComponent(t)}">查程序表里的 ${fields.length} 个匹配字段 ${icon('arrow')}</a>`:'')+(results.length?'<div class="box">'+results.map(r=>hrow(r.p,true)).join('')+'</div>':empty('没找到对应内容，试试更短的词，如“圈层”或“速率”。'));
 }
 function empty(t){return `<div class="empty">${t}</div>`}
 function tabs(k){
@@ -68,7 +71,7 @@ function tabs(k){
 }
 function toc(k){
  const ps=pages.filter(p=>p.k===k);
- return (k===5?pagehead('SHINCRON　/　シンクロン','新柯隆设备与工艺','也可搜“新科隆”。下方 10 节按问题组织，手册与专利图号可对照本地原件。'):pagehead('课程目录','全部课程','按学习顺序从真空室开始，也可以随时切换到程序表或实训。'))+tabs(k)+`<div class="course b${k}">${art(k)}<div><h2>${books[k][0]}</h2><p>${books[k][1]}</p></div><a class="primary" href="#read/${k}/1">开始阅读 ${icon('arrow')}</a></div><div class="toclist">${ps.map((p,i)=>(i===0||p.cat!==ps[i-1].cat?`<h3>${esc(p.cat)}</h3>`:'')+hrow(p)).join('')}</div>`
+ return (k===5?pagehead('SHINCRON　/　シンクロン','新柯隆设备与工艺','先看实机视频，再用模拟面板练读数。下方课程可按问题查阅。'):pagehead('课程目录','全部课程','按学习顺序从真空室开始，也可以随时切换到程序表或实训。'))+(k===5?labEntry:'')+tabs(k)+`<div class="course b${k}">${art(k)}<div><h2>${books[k][0]}</h2><p>${books[k][1]}</p></div><a class="primary" href="#read/${k}/1">开始阅读 ${icon('arrow')}</a></div><div class="toclist">${ps.map((p,i)=>(i===0||p.cat!==ps[i-1].cat?`<h3>${esc(p.cat)}</h3>`:'')+hrow(p)).join('')}</div>`
 }
 function saved(){
  return pagehead('学习记录','我的学习','收藏、阅读进度和浏览记录仅保存在当前浏览器。')+
@@ -76,7 +79,7 @@ function saved(){
  ['saved','done','seen'].map((k,i)=>subtitle(['我的收藏','已学完','最近阅读'][i])+(state[k].length?'<div class="box">'+state[k].map(x=>hrow(byKey(x))).join('')+'</div>':empty(['在阅读页点“收藏”，就能在这里找到。','阅读后可在文末标记学完。','进入任意课程开始阅读。'][i]))).join('')
 }
 function practice(){
- return pagehead('练习与自测','先算一遍，再对照答案','所有输入均在当前浏览器计算。题目使用教学数据，不用于生产判定。')+'<div class="cols">'+[
+ return pagehead('练习与自测','先算一遍，再对照答案','所有输入均在当前浏览器计算。题目使用教学数据，不用于生产判定。')+labEntry+'<div class="cols">'+[
  ['在线计算',['3/11','3/4','0/6','1/6']],['设备和程序自测',['0/28','4/2','2/3','2/13']],
  ['工艺员模拟考',['1/39','1/40','1/41','1/53','1/54']],['现场记录与提案',['1/43','1/44','1/45','1/46','1/47']],
  ['首件与测量分析',['1/17','1/19','1/20','1/21']],['试验和数据改善',['1/31','1/32','1/35','1/36']]
@@ -123,7 +126,7 @@ function localBar(p){
  return `<aside class="local"><div><b>${has?'对照本地原件':'查看本地原图'}</b><small>${has?'已连接学习包，点页码打开原件。':'选取“光驰面板学习包”或“新柯隆_SHINCRON”即可查看对应原件。文件只在本机打开。'}</small></div><div>${has?localLink(n,pg,(p.k===5?'资料 '+files[n].split('/').pop().slice(0,2):pad(n)+' 讲义')+' · 第 '+pg+' 页'):mountBtn('选择文件夹')}${p.extra.map(([n,i])=>localLink(n,i,files[n].split('/').pop().slice(0,2)+' · 第 '+i+' 页')).join('')}</div></aside>`
 }
 function library(){
- return pagehead('参考与原件','资料库','公共资料按来源链接打开。完整手册、原图和厂内实拍可在本机对照。')+
+ return pagehead('参考与原件','资料库','公共资料按来源链接打开。完整手册、原图和厂内实拍可在本机对照。')+labEntry+
  `<div class="connection"><h2>本地学习包</h2><p>在电脑上选择桌面的“光驰面板学习包”或单独的“新柯隆_SHINCRON”文件夹，即可从课程跳到相应 PDF 页。浏览器可能提示上传文件，本站仅匹配文件名并在本地打开，没有上传接口。刷新后需重新选择。</p>
  ${mountBtn(local.size?'重新选择':'选择学习包文件夹')} ${local.size?`<button class="btn" id="unbind">断开连接</button>　已识别 ${local.size} 份文件`:'<span class="info">　无需连接也能阅读全部课程和练习。</span>'}
  ${local.size?'<div class="localfiles">'+files.map((f,i)=>localLink(i)).join('')+'</div>':''}</div>`+
@@ -143,6 +146,7 @@ function reading(p){
  <article class="lesson"><details class="mobileList"><summary>本册目录 · ${ps.length} 节</summary>${list}</details>
  <div class="toolbar"><strong>${slug(k)}　/　${pad(p.i)} · ${pad(ps.length)}</strong><button id="save"></button><button id="print">${icon('print')}打印</button></div>
  <h1>${esc(p.title)}</h1><p class="lede">${esc(p.lead)}</p>
+ ${k===5?'<div class="lablinks"><a href="#start">看实机视频 ↗</a><a href="#start/screen">点图识屏</a><a href="#start/sim">模拟按键</a><a href="#start/words">查术语</a></div>':''}
  ${p.photo||p.original||p.extra.length?localBar(p):''}
  <div class="prose">${id==='2/1'?yellow():diagram(p)}${p.html}</div>
  ${k===5?'<a class="smallLink" href="#read/5/10">新柯隆原件目录及图号 →</a>':''}
@@ -209,8 +213,8 @@ function thick(){let a=$('rate').valueAsNumber,b=$('seconds').valueAsNumber;$('t
 ['rate','seconds'].forEach(k=>$(k).oninput=thick);thick();
 }}
 
-function clearFiles(){for(const value of local.values())URL.revokeObjectURL(value);local.clear()}
-$('#pick').onchange=e=>{
+function clearFiles(){startLab.disconnect();for(const value of local.values())URL.revokeObjectURL(value);local.clear()}
+$('#pick').onchange=async e=>{
  const chosen=Array.from(e.target.files);e.target.value='';if(!chosen.length)return;
  const entries=[];
  for(const f of chosen){
@@ -221,7 +225,10 @@ $('#pick').onchange=e=>{
   entries.push([idx,f.slice(0,f.size,type)]);
  }
  if(!entries.length){alert('没有匹配的文件，请选择解压后的“光驰面板学习包”主文件夹。');return}
- clearFiles();for(const [idx,file]of entries)local.set(idx,URL.createObjectURL(file));render(true)
+ clearFiles();
+ const lesson=chosen.find(f=>f.name===startLab.packet);
+ if(lesson)try{await startLab.loadPhotos(lesson)}catch{alert('已连接原始资料，面板图片未能读取。')}
+ for(const [idx,file]of entries)local.set(idx,URL.createObjectURL(file));render(true)
 };
 app.addEventListener('click',e=>{if(e.target.closest('[data-pick]'))$('#pick').click();if(e.target.closest('#unbind')){clearFiles();render(true)}});
 $('#shut').onclick=()=>$('#viewer').close();
@@ -236,6 +243,7 @@ function render(keep=false){
  let n=Number(b);
  if(p){html=reading(p);focus=p.k===5?'courses/5':'courses';title=p.title}
  else if(a==='courses'){html=toc(order.includes(n)?n:0);if(n===5)focus='courses/5';title=n===5?'新柯隆 SHINCRON 专区':'全部课程'}
+ else if(a==='start'){html='<section class="lab" id="lab"></section>';title='实机、模拟操作与术语入门';focus='courses/5'}
  else if(a==='practice'){html=practice();title='计算与练习'}
  else if(a==='saved'){html=saved();title='我的学习'}
  else if(a==='library'){html=library();title='资料库'}
@@ -246,6 +254,7 @@ function render(keep=false){
  document.title=title+(a==='home'?'':' · 光驰与新柯隆镀膜实训室');
  if($('#viewer').open)$('#viewer').close();
  app.innerHTML=html;
+ if(a==='start')startLab.render($('#lab'),b,decode(tail.join('/')));
  $$('header a').forEach(el=>el.classList.toggle('active',el.hash==='#'+focus));
  if(!keep)window.scrollTo(0,0);
  if(p)track(p);

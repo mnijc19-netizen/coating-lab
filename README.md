@@ -1,5 +1,7 @@
 # 光驰与新柯隆镀膜实训室
 
+从 [实机视频](https://mnijc19-netizen.github.io/coating-lab/#start)、[触屏识读](https://mnijc19-netizen.github.io/coating-lab/#start/screen)、[模拟按键](https://mnijc19-netizen.github.io/coating-lab/#start/sim) 或 [零基础术语](https://mnijc19-netizen.github.io/coating-lab/#start/words) 开始。现场片段、旧机展示和其他机型的高校图文资料均指向原出处。模拟面板只练习监控、翻页和读数，不连接任何设备。若已有本地实拍课，可选取该文件在本机对照原图。
+
 [打开在线手册](https://mnijc19-netizen.github.io/coating-lab/) · [程序表字段](https://mnijc19-netizen.github.io/coating-lab/#fields) · [圈层计算](https://mnijc19-netizen.github.io/coating-lab/#read/3/11)
 
 本手册独立编写，用于光学薄膜和真空镀膜入门。包含四册课程、[十节新柯隆读图课](https://mnijc19-netizen.github.io/coating-lab/#courses/5)、六节控制柜读图课、86 个 ACS 程序字段及模拟练习。与设备厂商无隶属关系。
