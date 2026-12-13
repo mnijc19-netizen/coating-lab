@@ -6,22 +6,23 @@ const books=[
  ['工艺员实训','从判首件到做试验，跟着一张模拟工单练习。','实训'],
  ['黄色程序表','按四个页签查字段，分清每层、每步和每炉。','程序'],
  ['膜厚与现场分析','看懂角度、温差、修正板和伞架圈层的关系。','现场'],
- ['控制柜逐项读','对照 JEOL、离子源、射频电源和抽气画面。','面板']
+ ['控制柜逐项读','对照 JEOL、离子源、射频电源和抽气画面。','面板'],
+ ['新柯隆设备读图','看懂 MIC、ARC、离子源面板和光学膜厚仪。','新柯隆']
 ];
-const order=[0,4,2,3,1],pad=i=>String(i).padStart(2,'0');
+const order=[0,4,2,3,5,1],pad=i=>String(i).padStart(2,'0');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const get=(n,i)=>pages.find(p=>p.k===+n&&p.i===+i), key=p=>p.k+'/'+p.i,byKey=s=>get(...s.split('/')),url=p=>'#read/'+key(p);
-const slug=k=>+k===4?'面板':('第 '+pad(k)+' 册');
+const slug=k=>+k===5?'新柯隆':+k===4?'面板':('第 '+pad(k)+' 册');
 const local=new Map(),storeKey='coating-record-v1';
 let state={saved:[],seen:[],done:[]};
 try{const rec=JSON.parse(localStorage.getItem(storeKey));if(rec)for(const k of Object.keys(state))if(Array.isArray(rec[k]))state[k]=rec[k].filter(x=>typeof x==='string'&&byKey(x));}catch{}
 function persist(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{}}
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[\s\-·_\/·、，]/g,'')}
 const rawText=s=>{const el=document.createElement('div');el.innerHTML=s;return el.textContent.replace(/\s+/g,' ').trim()};
-const index=pages.map(p=>({p,head:norm(p.title),text:norm(p.title+' '+p.cat+' '+p.lead+' '+rawText(p.html)),short:norm(p.lead)}));
+const index=pages.map(p=>({p,head:norm(p.title),text:norm((p.k===5?'新柯隆 新科隆 SHINCRON シンクロン ':'')+p.title+' '+p.cat+' '+p.lead+' '+rawText(p.html)),short:norm(p.lead)}));
 const app=$('#app');
 $('#sbtn').innerHTML=icon('search');$('#favbtn').innerHTML=icon('save')+'<span>我的学习</span>';
-const chips=['卤素灯','Step 1','膜厚','温差','阻蒸','修正板'];
+const chips=['新柯隆','卤素灯','Step 1','膜厚','温差','阻蒸','修正板'];
 const chipHtml=()=>chips.map(v=>`<a href="#search/${encodeURIComponent(v)}">${v}</a>`).join('');
 function searchInput(v='',hint='搜设备、参数、故障，例如「外圈偏色」'){
  return `<form id="find" class="find">${icon('search')}<input id="query" type="search" autocomplete="off" aria-label="搜索全部课程" placeholder="${hint}" value="${esc(v)}"><button>搜索</button></form>`
@@ -33,7 +34,7 @@ function subtitle(t,ref='',label='浏览全部'){
 function pagehead(label,title,desc){return `<div class="pagehead"><small>${label}</small><h1>${title}</h1><p>${desc}</p></div>`}
 function bookCard(k){
  const [name,desc]=books[k],len=pages.filter(p=>p.k===k).length,completed=state.done.filter(x=>x.startsWith(k+'/')).length;
- return `<a class="book b${k}" href="#courses/${k}"><div class="booktop"><div><span class="code">${k===4?'控制柜':'手册 '+pad(k)}</span><h3>${name}</h3></div>${art(k)}</div><p>${desc}</p><div class="mini"><span>${k===4?len+' 节':len+' 页'}${completed?'　·　完成 '+completed:''}</span>${icon('arrow')}</div></a>`
+ return `<a class="book b${k}" href="#courses/${k}"><div class="booktop"><div><span class="code">${k===5?'SHINCRON':k===4?'控制柜':'手册 '+pad(k)}</span><h3>${name}</h3></div>${art(k)}</div><p>${desc}</p><div class="mini"><span>${k>=4?len+' 节':len+' 页'}${completed?'　·　完成 '+completed:''}</span>${icon('arrow')}</div></a>`
 }
 function hrow(p,desc=false){
  const done=state.done.includes(key(p));
@@ -44,16 +45,16 @@ const shortcuts=[
 ];
 function home(){
  const last=state.seen[0]&&byKey(state.seen[0]);
- return `<section class="hero"><div class="copy"><div class="eyeline"><i></i>OPTICAL COATING　 /　OTFC</div><h1>光驰镀膜实训室</h1><p>从看懂设备和程序，到独立分析一炉镀膜。</p>${searchInput()}<div class="tags">${chipHtml()}</div></div><div class="artbox">${chamber()}<small>真空室示意　·　点击标注查看原理</small></div></section>
+ return `<section class="hero"><div class="copy"><div class="eyeline"><i></i>OPTORUN　 /　SHINCRON</div><h1>光驰与新柯隆</h1><p>光学镀膜实训室　·　从设备读图到工艺分析</p>${searchInput()}<div class="tags">${chipHtml()}</div></div><div class="artbox">${chamber()}<small>真空室示意　·　点击标注查看原理</small></div></section>
  <div class="fast">${shortcuts.map(([h,t,d,ic])=>`<a href="#${h}"><i>${icon(ic)}</i><div><b>${t}</b><small>${d}</small></div>${icon('chevron')}</a>`).join('')}</div>
  ${last?`<a class="resume" href="${url(last)}"><span>继续阅读</span><b>${esc(last.title)}</b>${icon('arrow')}</a>`:''}
  ${subtitle('按顺序学','#courses','全部课程')}<div class="books">${order.map(bookCard).join('')}</div>
- <div class="cols"><div>${subtitle('从车间问题出发','#read/3/19','异常速查')}<div class="box">${['2/3','2/4','3/6','3/10','3/20'].map(x=>hrow(byKey(x))).join('')}</div></div>
+ <div class="cols"><div>${subtitle('从车间问题出发','#read/3/19','异常速查')}<div class="box">${['5/1','5/4','2/3','3/10','3/20'].map(x=>hrow(byKey(x))).join('')}</div></div>
  <div>${subtitle('动手练一练','#practice','更多练习')}<div class="box">${['3/4','1/17','1/35','1/39','1/53'].map(x=>hrow(byKey(x))).join('')}</div></div></div>`
 }
 function showSearch(t){
  const q=norm(t),terms=t.trim().split(/\s+/).map(norm).filter(Boolean);
- const aliases={'镀膜材料':'膜料','阻蒸':'电阻加热','步骤':'step','温度差':'温差','圈差':'圈间','伞盘':'伞架','光驰标志':'黄色','黄表':'黄色','拉膜':'附着','炉子':'真空室','光控灯':'卤素灯','膜厚计':'晶控','厚度计':'晶控','两步':'step','第一步':'step1','一步两步':'step','伞架圈层':'圈层','掉膜':'脱膜','颜色':'偏色'};
+ const aliases={'新科隆':'新柯隆','新柯隆':'新科隆','新柯龙':'新柯隆','新科龙':'新柯隆','镀膜材料':'膜料','阻蒸':'电阻加热','步骤':'step','温度差':'温差','圈差':'圈间','伞盘':'伞架','光驰标志':'黄色','黄表':'黄色','拉膜':'附着','炉子':'真空室','光控灯':'卤素灯','膜厚计':'晶控','厚度计':'晶控','两步':'step','第一步':'step1','一步两步':'step','伞架圈层':'圈层','掉膜':'脱膜','颜色':'偏色'};
  const alt=aliases[q]||'~~~~';
  const results=index.map(x=>({p:x.p,s:x.head.includes(q)?8:x.head.includes(alt)?7:x.short.includes(q)?6:x.text.includes(q)?5:x.text.includes(alt)?4:terms.length&&terms.every(w=>x.text.includes(w))?3:0})).filter(r=>r.s).sort((a,b)=>b.s-a.s);
  const panel=$('#results');
@@ -67,7 +68,7 @@ function tabs(k){
 }
 function toc(k){
  const ps=pages.filter(p=>p.k===k);
- return pagehead('课程目录','全部课程','按学习顺序从真空室开始，也可以随时切换到程序表或实训。')+tabs(k)+`<div class="course b${k}">${art(k)}<div><h2>${books[k][0]}</h2><p>${books[k][1]}</p></div><a class="primary" href="#read/${k}/1">开始阅读 ${icon('arrow')}</a></div><div class="toclist">${ps.map((p,i)=>(i===0||p.cat!==ps[i-1].cat?`<h3>${esc(p.cat)}</h3>`:'')+hrow(p)).join('')}</div>`
+ return (k===5?pagehead('SHINCRON　/　シンクロン','新柯隆设备与工艺','也可搜“新科隆”。下方 10 节按问题组织，手册与专利图号可对照本地原件。'):pagehead('课程目录','全部课程','按学习顺序从真空室开始，也可以随时切换到程序表或实训。'))+tabs(k)+`<div class="course b${k}">${art(k)}<div><h2>${books[k][0]}</h2><p>${books[k][1]}</p></div><a class="primary" href="#read/${k}/1">开始阅读 ${icon('arrow')}</a></div><div class="toclist">${ps.map((p,i)=>(i===0||p.cat!==ps[i-1].cat?`<h3>${esc(p.cat)}</h3>`:'')+hrow(p)).join('')}</div>`
 }
 function saved(){
  return pagehead('学习记录','我的学习','收藏、阅读进度和浏览记录仅保存在当前浏览器。')+
@@ -87,7 +88,8 @@ const chapters=[5,6,7,8,3,9,10,11];
 const masks={process:[0,1,2,3],hi:[4,5,6],lo:[4,5,6],ibs:[7],all:[0,1,2,3,4,5,6,7]};
 function fieldSheet(filter,q){
  const tabs=[['all','全部'],['process','Process'],['hi','Material (Hi)'],['lo','Material (Lo)'],['ibs','IBS']];
- return pagehead('ACS　/　黄色程序表','程序字段对照','点击页签或输入中英文关键词，查看 86 个字段的单位、作用和对应课程。')+
+ return pagehead('光驰 ACS　/　黄色程序表','程序字段对照','下表为光驰旧版 ACS 的 86 个字段。按页签或输入中英文关键词查找。')+
+ '<a class="shinLink" href="#read/5/4">查看新柯隆 NIS-120-B2 触摸屏 26 项对照 →</a>'+
  `<div class="sheetnav">${tabs.map(([v,k])=>`<a class="${v===filter?'active':''}" href="#fields/${v}">${k}</a>`).join('')}</div><div class="filter">${icon('search')}<input id="fieldq" type="search" value="${esc(q)}" placeholder="查字段，如 Hold Power、坩埚、气体" aria-label="查找程序字段"></div><div id="fieldList"></div>`
 }
 function fieldRows(mode,t){
@@ -116,19 +118,20 @@ function mountBtn(label='选择本机学习包'){
  return `<button class="btn" data-pick>${icon('folder')}${label}</button>`
 }
 function localBar(p){
- const n=p.k<4?p.k:0,pg=p.k<4?p.i:[13,16,18,18,7,24][p.i-1];
+ const [n,pg]=p.original||[p.k<4?p.k:0,p.k<4?p.i:[13,16,18,18,7,24][p.i-1]];
  const has=local.has(n);
- return `<aside class="local"><div><b>${has?'对照本地原件':'查看本地原图'}</b><small>${has?'已连接学习包，点页码打开原件。':'选择“光驰面板学习包”文件夹即可对照原页。文件只在浏览器内打开。'}</small></div><div>${has?localLink(n,pg,pad(n)+' 讲义 · 第 '+pg+' 页'):mountBtn('选择文件夹')}${p.extra.map(([n,i])=>localLink(n,i,files[n].split('/').pop().slice(0,2)+' · 第 '+i+' 页')).join('')}</div></aside>`
+ return `<aside class="local"><div><b>${has?'对照本地原件':'查看本地原图'}</b><small>${has?'已连接学习包，点页码打开原件。':'选取“光驰面板学习包”或“新柯隆_SHINCRON”即可查看对应原件。文件只在本机打开。'}</small></div><div>${has?localLink(n,pg,(p.k===5?'资料 '+files[n].split('/').pop().slice(0,2):pad(n)+' 讲义')+' · 第 '+pg+' 页'):mountBtn('选择文件夹')}${p.extra.map(([n,i])=>localLink(n,i,files[n].split('/').pop().slice(0,2)+' · 第 '+i+' 页')).join('')}</div></aside>`
 }
 function library(){
  return pagehead('参考与原件','资料库','公共资料按来源链接打开。完整手册、原图和厂内实拍可在本机对照。')+
- `<div class="connection"><h2>本地学习包</h2><p>在电脑上选择桌面的“光驰面板学习包”文件夹，即可从课程跳到相应 PDF 页。浏览器可能提示上传文件，本站仅匹配文件名并在本地打开，没有上传接口。刷新后需重新选择。</p>
+ `<div class="connection"><h2>本地学习包</h2><p>在电脑上选择桌面的“光驰面板学习包”或单独的“新柯隆_SHINCRON”文件夹，即可从课程跳到相应 PDF 页。浏览器可能提示上传文件，本站仅匹配文件名并在本地打开，没有上传接口。刷新后需重新选择。</p>
  ${mountBtn(local.size?'重新选择':'选择学习包文件夹')} ${local.size?`<button class="btn" id="unbind">断开连接</button>　已识别 ${local.size} 份文件`:'<span class="info">　无需连接也能阅读全部课程和练习。</span>'}
  ${local.size?'<div class="localfiles">'+files.map((f,i)=>localLink(i)).join('')+'</div>':''}</div>`+
- subtitle('按用途找资料')+'<div class="box">'+['0/29','0/30','1/49','1/50','1/51','1/52','2/14','3/23'].map(x=>hrow(byKey(x))).join('')+'</div>'+
+ subtitle('按用途找资料')+'<div class="box">'+['5/10','5/3','0/29','0/30','1/49','1/50','1/51','1/52','2/14','3/23'].map(x=>hrow(byKey(x))).join('')+'</div>'+
  subtitle('公开参考链接')+`<p class="info">来自讲义的 ${links.length} 个外部入口。论文和岗位网页可能迁移或需要访问权限。</p><div class="filter">${icon('search')}<input id="linksq" type="search" placeholder="查标题或来源，如 光驰、NIST" aria-label="搜索资料"></div><div class="resources">${links.map(([name,l])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(l)}"><b>${esc(name)}</b><small>${new URL(l).hostname} ↗</small></a>`).join('')}</div><p id="resnone" hidden>没有匹配的参考链接。</p>`
 }
 const more={
+ '5/1':['5/3','5/4','5/10'],'5/4':['5/5','5/9'],'5/6':['3/10','3/11','3/12'],'5/7':['3/6','5/6'],'5/8':['3/20','1/35'],
  '0/6':['4/5','1/10'],'2/3':['2/2','2/12','3/17'],'3/11':['3/10','3/12','1/44'],'3/6':['3/5','3/14'],'3/7':['2/4','2/3'],'3/12':['3/11','3/13'],'3/20':['1/35','1/36','1/46'],'3/14':['3/15','3/18'],'3/18':['1/27','1/22'],'3/8':['1/21','3/10'],'2/4':['1/7','3/7'],'1/43':['1/44','1/45','1/46']
 };
 function reading(p){
@@ -140,8 +143,9 @@ function reading(p){
  <article class="lesson"><details class="mobileList"><summary>本册目录 · ${ps.length} 节</summary>${list}</details>
  <div class="toolbar"><strong>${slug(k)}　/　${pad(p.i)} · ${pad(ps.length)}</strong><button id="save"></button><button id="print">${icon('print')}打印</button></div>
  <h1>${esc(p.title)}</h1><p class="lede">${esc(p.lead)}</p>
- ${p.photo||p.extra.length?localBar(p):''}
+ ${p.photo||p.original||p.extra.length?localBar(p):''}
  <div class="prose">${id==='2/1'?yellow():diagram(p)}${p.html}</div>
+ ${k===5?'<a class="smallLink" href="#read/5/10">新柯隆原件目录及图号 →</a>':''}
  ${k===2?'<a class="smallLink" href="#fields">查看 86 个程序字段 →</a>':''}
  <div class="cites">${p.foot}${p.photo?'　图号对应本地原册，站内示意图用于说明原理。':''}</div>
  ${more[id]?'<div class="related">'+more[id].map(x=>`<a href="#read/${x}">${esc(byKey(x).title)} ↗</a>`).join('')+'</div>':''}
@@ -211,7 +215,7 @@ $('#pick').onchange=e=>{
  const entries=[];
  for(const f of chosen){
   const path=f.webkitRelativePath||f.name;
-  const idx=files.findIndex(x=>path===x||path.endsWith('/'+x));
+  const idx=files.findIndex(x=>path===x||path.endsWith('/'+x)||(x.startsWith('新柯隆_SHINCRON/')&&x.split('/').pop()===f.name));
   if(idx<0)continue;
   const type=files[idx].endsWith('.pdf')?'application/pdf':files[idx].endsWith('.png')?'image/png':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
   entries.push([idx,f.slice(0,f.size,type)]);
@@ -225,13 +229,13 @@ function render(keep=false){
  let [a='home',b='',...tail]=location.hash.slice(1).split('/');
  if(!a)a='home';
  const p=a==='read'&&get(b,tail[0]);
- let title='光驰镀膜实训室',focus=a,html='';
+ let title='光驰与新柯隆镀膜实训室',focus=a,html='';
  const decode=t=>{try{return decodeURIComponent(t)}catch{return t}};
  let t=decode([b,...tail].join('/')).slice(0,150);
  const cat=Object.hasOwn(masks,b)?b:'all';
  let n=Number(b);
- if(p){html=reading(p);focus='courses';title=p.title}
- else if(a==='courses'){html=toc(order.includes(n)?n:0);title='全部课程'}
+ if(p){html=reading(p);focus=p.k===5?'courses/5':'courses';title=p.title}
+ else if(a==='courses'){html=toc(order.includes(n)?n:0);if(n===5)focus='courses/5';title=n===5?'新柯隆 SHINCRON 专区':'全部课程'}
  else if(a==='practice'){html=practice();title='计算与练习'}
  else if(a==='saved'){html=saved();title='我的学习'}
  else if(a==='library'){html=library();title='资料库'}
@@ -239,7 +243,7 @@ function render(keep=false){
  else if(a==='search'){html=pagehead('关键词检索','全站搜索','可搜中文、英文缩写或程序字段。')+searchInput(t)+'<div class="tags dark">'+chipHtml()+'</div><div id="results" aria-live="polite"></div>';title='搜索'}
  else if(a==='home')html=home();
  else html=empty('找不到这个页面。<a href="#home">回到首页</a>');
- document.title=title+(a==='home'?'':' · 光驰镀膜实训室');
+ document.title=title+(a==='home'?'':' · 光驰与新柯隆镀膜实训室');
  if($('#viewer').open)$('#viewer').close();
  app.innerHTML=html;
  $$('header a').forEach(el=>el.classList.toggle('active',el.hash==='#'+focus));

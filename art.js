@@ -21,7 +21,7 @@ function art(n){
  '<g transform="rotate(-14 40 34)"><ellipse cx="40" cy="34" rx="32" ry="21"/><ellipse cx="40" cy="34" rx="23" ry="14"/><ellipse cx="40" cy="34" rx="12" ry="7"/><path d="M8 34v7a32 21 0 0 0 64 0v-7"/><g fill="currentColor" stroke="none"><circle cx="40" cy="16" r="3"/><circle cx="40" cy="52" r="3"/><circle cx="13" cy="34" r="3"/><circle cx="67" cy="34" r="3"/></g></g>',
  '<rect x="12" y="8" width="56" height="50" rx="5"/><path d="M12 35h56M19 27v-9h15v9zM43 27v-9h16v9zM21 45h15m-15 6h10"/><circle cx="55" cy="46" r="5"/>'
  ];
- return `<svg class="art" viewBox="0 0 80 68" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${drawings[n]}</svg>`
+ return `<svg class="art" viewBox="0 0 80 68" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${n===5?'<ellipse cx="40" cy="15" rx="24" ry="8"/><path d="M16 15v13a24 8 0 0 0 48 0V15M40 10v10M21 39l-5 14m15-12-2 16m11-16v16m9-16 2 16m8-18 5 14M12 59h56"/><ellipse cx="40" cy="28" rx="24" ry="8"/>':drawings[n]}</svg>`
 }
 function chamber(){
  let ports='',rays='',marks='';
